@@ -13,7 +13,6 @@ This repository contains structured training materials, hands-on labs, practical
 | Particulars | Details |
 |---|---|
 | Course | DP-700 – Microsoft Fabric Data Engineering |
-| Training Provider | AVYUKTI-TECH |
 | Duration | 12 Days |
 | Daily Training | 4 Hours |
 | Total Duration | 48 Hours |
