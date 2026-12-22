@@ -1,10 +1,9 @@
 # DP-700 Microsoft Fabric Data Engineering
 
-**Invent the Future**
 
-Welcome to the DP-700 Microsoft Fabric Data Engineering repository.
+Welcome to the **DP-700 Microsoft Fabric Data Engineering** repository.
 
-This repository contains structured training materials, hands-on labs, practical exercises, real-world case studies, mini projects and migration scenarios designed to help learners develop practical Microsoft Fabric Data Engineering skills and prepare for the **Microsoft DP-700 certification exam**.
+This repository contains structured training materials, hands-on labs, practical exercises, real-world case studies, mini projects and migration scenarios designed to help learners develop practical Microsoft Fabric Data Engineering skills and prepare for the Microsoft DP-700 certification exam.
 
 ---
 
@@ -19,6 +18,188 @@ This repository contains structured training materials, hands-on labs, practical
 | Learning Approach | Conceptual Learning + Hands-on Labs + Real-world Projects |
 | Certification Focus | Microsoft DP-700 |
 | Platform | Microsoft Fabric |
+
+---
+
+## Microsoft Fabric – Enterprise Architecture Block Diagram
+
+The following architecture illustrates how Microsoft Fabric integrates data ingestion, storage, transformation, analytics, real-time intelligence, governance and reporting into a unified data platform.
+
+```mermaid
+flowchart TB
+    subgraph SRC["1. SOURCE SYSTEMS"]
+        A["Azure SQL / SQL Server"]
+        B["Azure Data Lake / ADLS Gen2"]
+        C["CSV / JSON / Parquet Files"]
+        D["REST APIs / SaaS Applications"]
+        E["ERP / CRM / Business Applications"]
+        F["Streaming Events / IoT Devices"]
+    end
+
+    subgraph ING["2. DATA INGESTION"]
+        G["Fabric Data Factory"]
+        H["Data Pipelines"]
+        I["Dataflows Gen2"]
+        J["Eventstream"]
+    end
+
+    subgraph STORAGE["3. UNIFIED STORAGE - ONELAKE"]
+        K["OneLake"]
+        L["Lakehouse"]
+        M["Warehouse"]
+        N["Eventhouse"]
+    end
+
+    subgraph PROCESS["4. DATA ENGINEERING & PROCESSING"]
+        O["Bronze Layer"]
+        P["Silver Layer"]
+        Q["Gold Layer"]
+        R["PySpark / Spark SQL"]
+        S["T-SQL / CTAS / Stored Procedures"]
+        T["KQL Analytics"]
+    end
+
+    subgraph CONSUME["5. ANALYTICS & CONSUMPTION"]
+        U["Semantic Models"]
+        V["Power BI Dashboards"]
+        W["SQL Analytics Endpoint"]
+        X["Real-Time Dashboards"]
+    end
+
+    subgraph GOV["6. GOVERNANCE & OPERATIONS"]
+        Y["Microsoft Purview / Fabric Governance"]
+        Z["Security / Access Control"]
+        AA["Monitoring / Query Insights"]
+        AB["Deployment Pipelines / Git Integration"]
+    end
+
+    SRC --> ING
+    G --> H
+    G --> I
+    F --> J
+
+    H --> K
+    I --> K
+    J --> N
+
+    K --> L
+    K --> M
+
+    L --> O --> P --> Q
+    O --> R
+    P --> R
+    Q --> R
+    M --> S
+    N --> T
+
+    Q --> U
+    M --> U
+    L --> W
+    U --> V
+    T --> X
+    W --> V
+
+    GOV -.-> STORAGE
+    GOV -.-> PROCESS
+    GOV -.-> CONSUME
+
+    classDef source fill:#E8F1FB,stroke:#2874A6,color:#172B4D
+    classDef ingestion fill:#E8F8F5,stroke:#148F77,color:#145A4A
+    classDef storage fill:#FFF3DB,stroke:#D68910,color:#784212
+    classDef processing fill:#F4ECF7,stroke:#884EA0,color:#512E5F
+    classDef consumption fill:#E9F7EF,stroke:#239B56,color:#145A32
+    classDef governance fill:#FDEDEC,stroke:#C0392B,color:#78281F
+
+    class A,B,C,D,E,F source
+    class G,H,I,J ingestion
+    class K,L,M,N storage
+    class O,P,Q,R,S,T processing
+    class U,V,W,X consumption
+    class Y,Z,AA,AB governance
+```
+
+### Architecture Components
+
+| Layer | Microsoft Fabric Components | Purpose |
+|---|---|---|
+| Source | Azure SQL, ADLS, APIs, ERP, CSV, JSON | Source data systems |
+| Ingestion | Data Factory, Pipelines, Dataflows Gen2, Eventstream | Ingest data |
+| Storage | OneLake, Lakehouse, Warehouse, Eventhouse | Store and organise data |
+| Processing | PySpark, Spark SQL, T-SQL, KQL | Transform and analyse data |
+| Consumption | Semantic Models, Power BI, SQL Analytics Endpoint | Reporting and analytics |
+| Governance | Purview, Security, Monitoring, Git | Secure and manage data |
+
+---
+
+## End-to-End Data Flow – Wiring Diagram
+
+This wiring diagram illustrates how data flows through the Microsoft Fabric platform, from source ingestion to business reporting.
+
+```mermaid
+flowchart LR
+    A["Source Systems<br/>SQL / ERP / Files / APIs"]
+
+    B["Fabric Data Factory<br/>Pipelines / Dataflows Gen2"]
+
+    C["OneLake<br/>Landing / Raw Files"]
+
+    D["Lakehouse<br/>Bronze"]
+
+    E["Lakehouse<br/>Silver"]
+
+    F["Lakehouse<br/>Gold"]
+
+    G["Fabric Warehouse<br/>Fact & Dimension Tables"]
+
+    H["Semantic Model"]
+
+    I["Power BI<br/>Reports & Dashboards"]
+
+    J["Monitoring<br/>Logs & Query Insights"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+
+    B -.-> J
+    D -.-> J
+    E -.-> J
+    G -.-> J
+
+    K["Governance & Security<br/>Access / Lineage / Policies"]
+
+    K -.-> B
+    K -.-> C
+    K -.-> D
+    K -.-> E
+    K -.-> F
+    K -.-> G
+    K -.-> H
+```
+
+### Wiring Diagram – Step-by-Step Explanation
+
+| Step | Component | Activity |
+|---|---|---|
+| 1 | Source Systems | Collect data from SQL, ERP, APIs and files |
+| 2 | Data Factory | Ingest data using pipelines and Dataflows Gen2 |
+| 3 | OneLake | Store incoming data |
+| 4 | Bronze Lakehouse | Store raw ingested data |
+| 5 | Silver Lakehouse | Clean, validate and transform data |
+| 6 | Gold Lakehouse | Prepare business-ready datasets |
+| 7 | Fabric Warehouse | Build fact and dimension tables |
+| 8 | Semantic Model | Define business relationships and measures |
+| 9 | Power BI | Create dashboards and reports |
+| 10 | Monitoring & Governance | Monitor workloads and control access |
+
+**Note:** This represents a typical enterprise architecture. Actual implementations may use direct Lakehouse-to-Power BI connections, Warehouse-first designs, or separate real-time processing paths depending on business requirements.
+
+---
 
 ## Course Outline at a Glance
 
@@ -59,6 +240,7 @@ This repository contains structured training materials, hands-on labs, practical
 Build an end-to-end enterprise data engineering solution using Microsoft Fabric.
 
 Key learning areas:
+
 - Multi-source data ingestion.
 - Data pipeline development and orchestration.
 - Lakehouse and Medallion architecture.
@@ -104,88 +286,73 @@ The course incorporates 12 practical industry scenarios:
 DP_700-Fabric/
 │
 ├── README.md
+├── companies.csv
 │
 ├── DAY1/
-│   ├── Course Materials
-│   ├── Architecture Diagrams
-│   ├── Hands-on Labs
-│   └── Exercises
-│
 ├── DAY2/
-│   ├── Course Materials
-│   ├── Data Factory
-│   ├── Dataflows Gen2
-│   ├── Pipeline Parameters
-│   └── Mini Project 1
-│
 ├── DAY3/
-│   ├── Lakehouse Architecture
-│   ├── Delta Lake
-│   ├── Medallion Architecture
-│   └── Healthcare Case Study
-│
 ├── DAY4/
-│   ├── PySpark
-│   ├── Data Transformation
-│   └── Mini Project 2
-│
 ├── DAY5/
-│   ├── Fabric Warehouse
-│   ├── SQL
-│   └── SCD Type 2
-│
 ├── DAY6/
-│   ├── Real-Time Intelligence
-│   └── Mini Project 3
-│
 ├── DAY7/
-│   ├── Pipeline Orchestration
-│   └── Workflow Dependencies
-│
 ├── DAY8/
-│   ├── Security
-│   ├── Governance
-│   └── Mini Project 4
-│
 ├── DAY9/
-│   ├── Monitoring
-│   └── Performance Optimisation
-│
 ├── DAY10/
-│   └── End-to-End Capstone
 │
-├── DAY11/
-│   ├── ADF Migration
-│   └── Migration Project 1
+├── DASHBOARD/
 │
-└── DAY12/
-    ├── Synapse Migration
-    └── Migration Projects 2–4
+├── Mini-Project1/
+├── Mini-Project2/
+├── Mini-Project3/
+│
+├── Capstone-Project1/
+│
+├── MCQ_1/
+└── MCQ_2/
 ```
 
-*Note: The structure above represents the planned course organisation. Additional folders and materials can be added as the repository grows.*
+**Note:** The repository structure represents the currently organised training folders. Additional materials, projects and supporting files may be added as the repository grows.
 
 ---
 
 ## Technologies Covered
 
-- Microsoft Fabric
+### Microsoft Fabric
+
+- Microsoft Fabric Platform
 - OneLake
 - Fabric Lakehouse
 - Delta Lake
 - Fabric Data Factory
 - Dataflows Gen2
-- Apache Spark
-- PySpark
-- Spark SQL
 - Fabric Data Warehouse
 - Real-Time Intelligence
 - Eventstream
 - Eventhouse
 - KQL
+
+### Data Engineering & Analytics
+
+- Apache Spark
+- PySpark
+- Spark SQL
+- T-SQL
+- SQL Analytics Endpoint
+- CTAS
+- COPY INTO
+- Stored Procedures
+- Views
+- Dimensional Modelling
+- Star and Snowflake Schemas
+- Slowly Changing Dimensions
+
+### Azure & Governance
+
 - Azure Data Factory
 - Azure Synapse Analytics
 - Microsoft Purview and Fabric governance capabilities
+- Security and Access Management
+- Git Integration and Deployment Pipelines
 
 ---
 
@@ -193,17 +360,17 @@ DP_700-Fabric/
 
 By the end of this training, participants will be able to:
 
-- Design and implement Microsoft Fabric data engineering solutions.
-- Build reusable and parameterised data pipelines.
-- Implement incremental data ingestion patterns.
-- Develop Bronze, Silver and Gold Lakehouse architectures.
-- Perform data transformations using PySpark and SQL.
-- Design enterprise data warehouses.
-- Implement real-time data processing solutions.
-- Apply security, governance and lifecycle management.
-- Monitor and optimise Fabric workloads.
-- Plan and execute Azure Data Factory and Synapse migration scenarios.
-- Develop end-to-end enterprise data engineering projects.
+1. Design and implement Microsoft Fabric data engineering solutions.
+2. Build reusable and parameterised data pipelines.
+3. Implement incremental data ingestion patterns.
+4. Develop Bronze, Silver and Gold Lakehouse architectures.
+5. Perform data transformations using PySpark and SQL.
+6. Design enterprise data warehouses.
+7. Implement real-time data processing solutions.
+8. Apply security, governance and lifecycle management.
+9. Monitor and optimise Fabric workloads.
+10. Plan and execute Azure Data Factory and Synapse migration scenarios.
+11. Develop end-to-end enterprise data engineering projects.
 
 ---
 
@@ -225,19 +392,21 @@ Explore the repository folders to access daily training materials, practical exe
 | DAY10 | End-to-End Capstone |
 | DAY11 | ADF to Fabric Migration |
 | DAY12 | Synapse to Fabric Migration |
+| DASHBOARD | Dashboard and reporting materials |
+| Mini-Project1–3 | Hands-on mini projects |
+| Capstone-Project1 | End-to-end capstone |
+| MCQ_1–2 | Assessment and practice questions |
 
 ---
 
-## About us
+## About Us
 
 We focus on technology training, IT consulting, cloud solutions and practical enterprise technology enablement.
 
 Our approach combines industry-relevant learning, hands-on implementation and real-world business scenarios to help professionals build practical technical expertise.
 
----
-
 **Happy Learning & Happy Building!**
 
 © AVYUKTI-TECH | DP-700 Microsoft Fabric Data Engineering Training
 
-*Invent the Future.*
+**Invent the Future.**
